@@ -1,16 +1,16 @@
 # ⚙️ `debian-nonfree`
 
-## Transformation de Debian 11 (Bullseye) vers une Installation NON-FREE
+## Transformation de Debian 11 (Bullseye) vers une installation NON-FREE
 
 -----
 
-### 🇫🇷 Description du Projet
+### 🇫🇷 **Description du projet**
 
 Ce projet fournit un ensemble de commandes et le fichier `firmware.list` nécessaire pour transformer une installation **Debian 11 (Bullseye)** standard (qui n'inclut que les paquets "Free") en une installation complète en ajoutant le support des paquets **`non-free`** et **`contrib`**.
 
 L'objectif principal est d'installer la **totalité des micrologiciels (firmwares) non libres** pour assurer la compatibilité matérielle (cartes Wi-Fi, graphiques, etc.) qui n'est pas garantie par défaut.
 
-### 🇬🇧 Project Description
+### 🇬🇧 **Project Description**
 
 This project provides a set of commands and the necessary `firmware.list` file to transform a standard **Debian 11 (Bullseye)** installation (which only includes "Free" packages) into a full installation by adding support for **`non-free`** and **`contrib`** packages.
 
@@ -18,7 +18,7 @@ The primary goal is to install **all non-free firmwares** to ensure hardware com
 
 -----
 
-### ⚠️ Étape 1 : Prérequis – Modification des Sources
+### ⚠️ **Étape 1 : Prérequis – Modification des sources**
 
 Avant d'exécuter les commandes d'installation, vous devez **impérativement** ajouter les composantes `non-free` et `contrib` à vos sources de paquets.
 
@@ -45,7 +45,7 @@ Avant d'exécuter les commandes d'installation, vous devez **impérativement** a
 
 -----
 
-### 🛠️ Étape 2 : Installation
+### 🛠️ **Étape 2 : Installation**
 
 Une fois vos sources mises à jour et le fichier `firmware.list` copié dans votre répertoire personnel (ou le répertoire où vous exécutez les commandes), suivez ces étapes :
 
@@ -76,7 +76,7 @@ Une fois vos sources mises à jour et le fichier `firmware.list` copié dans vot
 
 -----
 
-### 📺 Démonstration
+### 📺 **Démonstration**
 
 Pour une explication détaillée de la problématique des pilotes libres et non libres sur Debian, et une démonstration manuelle de ce processus :
 
@@ -86,7 +86,6 @@ Pour une explication détaillée de la problématique des pilotes libres et non 
 
 -----
 
-### 📝 Licence
+### 📝 **Licence**
 
-Ce projet est sous licence **[À compléter - Ex: MIT, GPL, etc.]**.
-http://googleusercontent.com/youtube_content/5
+Ce projet est sous licence GNU GPL (v2.0).

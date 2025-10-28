@@ -1,50 +1,92 @@
-# debian-nonfree
-Quelques commandes pour que votre Debian 11 devienne une Debian 11 NON-FREE !
+# ⚙️ `debian-nonfree`
 
-A few commands to make your Debian 11 a NON-FREE Debian 11!
+## Transformation de Debian 11 (Bullseye) vers une Installation NON-FREE
 
-# Description
-Installez tous les micrologiciels non libres de Debian 11.
+-----
 
-Avant de continuer, assurez-vous que | MAIN NON-FREE CONTRIB | sont ajoutés aux dépôts de votre système.
-Ceux-ci sont généralement disponibles dans les paramètres de votre gestionnaire de paquets.
-Ou vous pouvez modifier vos sources directement avec <sudo nano /etc/apt/sources.list>
-Ajoutez MAIN NON-FREE CONTRIB à la fin de chaque ligne.
+### 🇫🇷 Description du Projet
 
-Exemple : deb http://deb.debian.org/debian/ bullseye main non-free contrib
+Ce projet fournit un ensemble de commandes et le fichier `firmware.list` nécessaire pour transformer une installation **Debian 11 (Bullseye)** standard (qui n'inclut que les paquets "Free") en une installation complète en ajoutant le support des paquets **`non-free`** et **`contrib`**.
 
-Copier le fichier <firmware.list> dans votre répertoire personnel.
+L'objectif principal est d'installer la **totalité des micrologiciels (firmwares) non libres** pour assurer la compatibilité matérielle (cartes Wi-Fi, graphiques, etc.) qui n'est pas garantie par défaut.
 
-Ouvrez une instance "Terminal" à cet endroit.
+### 🇬🇧 Project Description
 
-Exécutez les commandes suivantes pour activer et installer...
+This project provides a set of commands and the necessary `firmware.list` file to transform a standard **Debian 11 (Bullseye)** installation (which only includes "Free" packages) into a full installation by adding support for **`non-free`** and **`contrib`** packages.
 
-* sudo dpkg --add-architecture i386 
-* sudo apt-get update
-* sudo apt-get install dselect
-* sudo apt-get install $(cat firmware.list | awk '{print $1}')
+The primary goal is to install **all non-free firmwares** to ensure hardware compatibility (Wi-Fi cards, graphics cards, etc.) that is not guaranteed by default.
 
-----------------------------------------------------------------------
+-----
 
-Install all non-free Debian 11 firmware.
+### ⚠️ Étape 1 : Prérequis – Modification des Sources
 
-Before continuing, make sure that | MAIN NON-FREE CONTRIB | are added to your system repositories.
-These are usually available in your package manager settings.
-Or you can edit your sources directly with <sudo nano /etc/apt/sources.list>
-Add MAIN NON-FREE CONTRIB at the end of each line.
+Avant d'exécuter les commandes d'installation, vous devez **impérativement** ajouter les composantes `non-free` et `contrib` à vos sources de paquets.
 
-Example: deb http://deb.debian.org/debian/bullseye main non-free contrib
+1.  **Ouvrir le fichier de sources :**
 
-Copy the <firmware.list> file to your home directory.
+    ```bash
+    sudo nano /etc/apt/sources.list
+    ```
 
-Open a "Terminal" instance there.
+2.  **Modifier chaque ligne :**
+    Pour chaque ligne de type `deb http://...`, ajoutez `non-free contrib` à la fin.
 
-Run the following commands to enable and install...
+    **Exemple :**
 
-* sudo dpkg --add-architecture i386 
-* sudo apt-get update
-* sudo apt-get install dselect
-* sudo apt-get install $(cat firmware.list | awk '{print $1}')
+    ```
+    deb http://deb.debian.org/debian/ bullseye main
+    ```
 
-# Demonstration/Démonstration
-- https://youtu.be/CQ9kPMaeFts
+    devient :
+
+    ```
+    deb http://deb.debian.org/debian/ bullseye main non-free contrib
+    ```
+
+-----
+
+### 🛠️ Étape 2 : Installation
+
+Une fois vos sources mises à jour et le fichier `firmware.list` copié dans votre répertoire personnel (ou le répertoire où vous exécutez les commandes), suivez ces étapes :
+
+1.  **Activer l'architecture i386 (facultatif mais recommandé pour la compatibilité) :**
+
+    ```bash
+    sudo dpkg --add-architecture i386
+    ```
+
+2.  **Mettre à jour la liste des paquets :**
+
+    ```bash
+    sudo apt-get update
+    ```
+
+3.  **Installer `dselect` (nécessaire pour la commande suivante) :**
+
+    ```bash
+    sudo apt-get install dselect
+    ```
+
+4.  **Installer tous les firmwares non libres listés :**
+    Cette commande utilise le fichier `firmware.list` pour installer tous les paquets de micrologiciels propriétaires nécessaires.
+
+    ```bash
+    sudo apt-get install $(cat firmware.list | awk '{print $1}')
+    ```
+
+-----
+
+### 📺 Démonstration
+
+Pour une explication détaillée de la problématique des pilotes libres et non libres sur Debian, et une démonstration manuelle de ce processus :
+
+| Vidéo | Chaîne | Lien |
+| :--- | :--- | :--- |
+| **Debian FREE transformation Debian NONFREE 😈️** | Blabla Linux | [Regarder la Démonstration](http://www.youtube.com/watch?v=CQ9kPMaeFts) |
+
+-----
+
+### 📝 Licence
+
+Ce projet est sous licence **[À compléter - Ex: MIT, GPL, etc.]**.
+http://googleusercontent.com/youtube_content/5
